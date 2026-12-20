@@ -1,6 +1,6 @@
 # Room formulas
 
-The formulas behind three free calculators on [1Step Home Ideas](https://ideas.1step.ink/en/), the guides site of the 1Step Home iOS app. Each section links to its live calculator. Sources are listed at the end.
+The formulas behind three free calculators on [1Step Home Ideas](https://ideas.1step.ink/en/), the guides site of the 1Step Home iOS app. Each formula section links to its live calculator. Sources are listed at the end.
 
 Lengths, areas and paint volumes are calculated in metric. Lengths in feet and coverage per US gallon are converted first. TV diagonals stay in inches.
 
@@ -45,7 +45,7 @@ Example: a 160 cm bed in a 4 × 3.5 m bedroom needs a rug at least 2.6 m long, s
 Live calculator: https://ideas.1step.ink/en/tv-size-distance/
 
 ```
-screen width = diagonal × 16 ÷ √(16² + 9²)        (16:9 screen)
+screen width = diagonal × 16 ÷ √(16² + 9²)        (16:9 screen; × 0.0254 turns inches into metres)
 distance     = screen width ÷ (2 × tan(angle ÷ 2))
 ```
 
@@ -54,6 +54,25 @@ distance     = screen width ÷ (2 × tan(angle ÷ 2))
 - **The other direction:** for a seat at a given distance, the same formula gives the range of screen sizes that suit it.
 
 Example: a 55-inch 16:9 screen is about 1.22 m wide, so at 30° to 40° the viewing distance is about 1.67 to 2.27 m.
+
+## Files
+
+- [room-formulas.js](room-formulas.js): the paint, rug and TV formulas as a JavaScript module with no dependencies.
+- [bed-sizes.md](bed-sizes.md) and [bed-sizes.csv](bed-sizes.csv): US, UK and European mattress sizes, and the room width a bed needs.
+- [clearances.md](clearances.md): common gaps in kitchens, bathrooms, dining rooms and living rooms.
+
+## Use the code
+
+```js
+import { wallArea, paint, rugSize, tvDistance } from './room-formulas.js';
+
+const area = wallArea({ lengthM: 4, widthM: 3, heightM: 2.6, openingsM2: 1.6 + 1.7 });
+paint({ areaM2: area });                    // about 7.36 L: one 5 L and one 2.5 L can
+rugSize({ room: 'bedroom', anchorWidthM: 1.6, roomLengthM: 4, roomWidthM: 3.5 }); // 2.9 × 2.0 m
+tvDistance({ diagonalIn: 55 });             // about 1.67 to 2.27 m
+```
+
+The code is under the MIT licence: see [LICENSE](LICENSE).
 
 ## Sources
 
