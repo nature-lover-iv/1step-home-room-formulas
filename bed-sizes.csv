@@ -1,0 +1,21 @@
+region,name,width_cm,length_cm,width_in,length_in
+US,Twin,97,191,38,75
+US,Twin XL,97,203,38,80
+US,Full,137,191,54,75
+US,Queen,152,203,60,80
+US,King,193,203,76,80
+US,California king,183,213,72,84
+UK,Single,90,190,35,75
+UK,Small double,120,190,47,75
+UK,Double,135,190,53,75
+UK,King size,150,200,59,79
+UK,Super king,180,200,71,79
+Europe,80 × 200,80,200,31,79
+Europe,90 × 200,90,200,35,79
+Europe,140 × 200,140,200,55,79
+Europe,160 × 200,160,200,63,79
+Europe,180 × 200,180,200,71,79
+Spain,90 × 190,90,190,35,75
+Spain,105 × 190,105,190,41,75
+Spain,135 × 190,135,190,53,75
+Spain,150 × 190,150,190,59,75
